@@ -29,6 +29,14 @@ export const api = {
   chapter: (slug, chapter) =>
     request(`/api/chapter?slug=${encodeURIComponent(slug)}&chapter=${encodeURIComponent(chapter)}`),
 
+  // Anime & Light Novels
+  anime: ({ sort = "trending", page = 1, q = "" } = {}) =>
+    request(`/api/anime?sort=${encodeURIComponent(sort)}&page=${page}${q ? `&q=${encodeURIComponent(q)}` : ""}`),
+  animeDetail: (id) => request(`/api/anime/${encodeURIComponent(id)}`),
+  novels: ({ sort = "popular", page = 1, q = "" } = {}) =>
+    request(`/api/novels?sort=${encodeURIComponent(sort)}&page=${page}${q ? `&q=${encodeURIComponent(q)}` : ""}`),
+  novelDetail: (id) => request(`/api/novels/${encodeURIComponent(id)}`),
+
   // Auth
   me: () => request("/api/auth/me"),
   register: (payload) => request("/api/auth/register", { method: "POST", body: JSON.stringify(payload) }),

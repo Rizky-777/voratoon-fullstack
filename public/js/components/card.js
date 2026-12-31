@@ -2,16 +2,17 @@ import { api } from "../api.js";
 import { esc, typeClass, bookmarkIconSVG, showToast } from "../utils.js";
 import { openAuthModal } from "./authModal.js";
 
-export function renderComicCard(item, bookmarkSet) {
+export function renderComicCard(item, bookmarkSet, idx = 0) {
   const title = item.title || item.judul || item.slug;
   const thumb = item.thumbnail || item.sampul || "";
   const type = String(item.type || "KOMIK").toUpperCase();
   const chapter = item.chapter || "";
   const saved = bookmarkSet.has(item.slug);
   const payload = esc(JSON.stringify({ slug: item.slug, title, thumbnail: thumb, type, chapter }));
+  const delay = Math.min(idx * 24, 360);
 
   return `
-    <article class="comic-card">
+    <article class="comic-card card-reveal" style="animation-delay:${delay}ms">
       <div class="card-thumb">
         <a href="#/komik/${encodeURIComponent(item.slug)}" aria-label="${esc(title)}">
           <img

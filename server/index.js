@@ -5,6 +5,7 @@ const { attachUser } = require("./auth");
 const comicsRouter = require("./routes/comics");
 const authRouter = require("./routes/auth");
 const userRouter = require("./routes/user");
+const mediaRouter = require("./routes/media");
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -34,6 +35,7 @@ app.get("/api/health", (_req, res) => {
 // API Routes
 app.use("/api/auth", authRouter);
 app.use("/api", userRouter);
+app.use("/api", mediaRouter);
 app.use("/api", comicsRouter);
 
 // Serve static modular frontend

@@ -1782,3 +1782,175 @@ button, input, select {
     justify-content: center;
   }
 }
+
+/* ================= ANIMATIONS, ANIME & NOVEL HUB ================= */
+.progress-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, #ff7f00, #ffbb33, #ff7f00);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.progress-bar.is-running {
+  animation: routeLoad 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes routeLoad {
+  0% { opacity: 1; transform: scaleX(0.08); }
+  70% { opacity: 1; transform: scaleX(0.86); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+.view-in {
+  animation: viewSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes viewSlideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-reveal {
+  opacity: 0;
+  animation: cardReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hero-animate {
+  animation: viewSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-kenburns {
+  animation: kenBurns 22s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurns {
+  from { transform: scale(1.08) translate3d(0, 0, 0); }
+  to { transform: scale(1.18) translate3d(-1.5%, -1.5%, 0); }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.28) 50%, transparent 75%);
+  transform: translateX(-120%);
+  animation: shimmerSweep 3.8s ease-in-out infinite;
+}
+
+@keyframes shimmerSweep {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+.card-score {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  right: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(10, 7, 5, 0.82);
+  border: 1px solid rgba(255, 170, 0, 0.55);
+  color: #ffcf66;
+  font-size: 0.68rem;
+  font-weight: 800;
+  backdrop-filter: blur(6px);
+}
+
+.media-search-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.detail-meta-line {
+  font-size: 0.86rem;
+  color: #bfb3a6;
+  margin-bottom: 10px;
+}
+
+.detail-meta-line strong {
+  color: #ffb86c;
+}
+
+.trailer-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #000;
+}
+
+.trailer-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.episode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.episode-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.episode-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 127, 0, 0.6);
+}
+
+.episode-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #140f0c;
+}
+
+.episode-info {
+  padding: 10px 12px;
+}
+
+.episode-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.episode-site {
+  font-size: 0.72rem;
+  color: var(--primary-l);
+  margin-top: 4px;
+  font-weight: 700;
+}

@@ -5,6 +5,7 @@ import { renderCatalog } from "./views/catalog.js";
 import { renderDetailView } from "./views/detail.js";
 import { renderReaderView } from "./views/reader.js";
 import { renderBookmarksView } from "./views/bookmarks.js";
+import { renderMediaList, renderMediaDetail } from "./views/media.js";
 
 const appEl = document.getElementById("app");
 const footerEl = document.getElementById("site-footer");
@@ -129,7 +130,43 @@ function parseRoute() {
   if (parts[0] === "baca" && parts[1] && parts[2]) {
     return { view: "reader", slug: parts[1], chapter: parts[2] };
   }
+  if (parts[0] === "anime") {
+    if (parts[1] === "search" && parts[2]) {
+      return { view: "media-list", kind: "anime", sort: "popular", page: 1, q: parts.slice(2).join("/") };
+    }
+    if (parts[1] && /^\d+$/.test(parts[1])) {
+      return { view: "media-detail", kind: "anime", id: parts[1] };
+    }
+    return {
+      view: "media-list",
+      kind: "anime",
+      sort: ["trending", "popular", "score"].includes(parts[1]) ? parts[1] : "trending",
+      page: Math.max(1, parseInt(parts[2] || "1", 10) || 1),
+    };
+  }
+  if (parts[0] === "novel") {
+    if (parts[1] === "search" && parts[2]) {
+      return { view: "media-list", kind: "novel", sort: "popular", page: 1, q: parts.slice(2).join("/") };
+    }
+    if (parts[1] && /^\d+$/.test(parts[1])) {
+      return { view: "media-detail", kind: "novel", id: parts[1] };
+    }
+    return {
+      view: "media-list",
+      kind: "novel",
+      sort: ["popular", "trending", "score"].includes(parts[1]) ? parts[1] : "popular",
+      page: Math.max(1, parseInt(parts[2] || "1", 10) || 1),
+    };
+  }
   return { view: "catalog", mode: "latest", page: 1 };
+}
+
+function pulseProgressBar() {
+  const bar = document.getElementById("progress-bar");
+  if (!bar) return;
+  bar.classList.remove("is-running");
+  void bar.offsetWidth;
+  bar.classList.add("is-running");
 }
 
 function handleRoute() {
@@ -137,6 +174,7 @@ function handleRoute() {
   mobileDrawer.hidden = true;
   mobileMenuBtn.setAttribute("aria-expanded", "false");
   window.scrollTo({ top: 0, behavior: "instant" });
+  pulseProgressBar();
 
   const route = parseRoute();
   if (route.view === "catalog") {
@@ -148,6 +186,10 @@ function handleRoute() {
     renderDetailView(appEl, footerEl, state, route.slug, syncBookmarkBadge);
   } else if (route.view === "reader") {
     renderReaderView(appEl, footerEl, state, route.slug, route.chapter);
+  } else if (route.view === "media-list") {
+    renderMediaList(appEl, footerEl, state, route);
+  } else if (route.view === "media-detail") {
+    renderMediaDetail(appEl, footerEl, state, route, syncBookmarkBadge);
   }
 }
 
@@ -166,6 +208,18 @@ mobileMenuBtn.addEventListener("click", () => {
 
 window.addEventListener("scroll", () => {
   scrollTopBtn.hidden = window.scrollY < 480;
+  // Live reading progress bar when inside chapter reader
+  const bar = document.getElementById("progress-bar");
+  if (bar && appEl.classList.contains("app-main--reader")) {
+    const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (window.scrollY / docH) * 100));
+    bar.classList.remove("is-running");
+    bar.style.transform = `scaleX(${pct / 100})`;
+    bar.style.opacity = "1";
+  } else if (bar) {
+    bar.style.opacity = "";
+    bar.style.transform = "";
+  }
 });
 
 scrollTopBtn.addEventListener("click", () => {

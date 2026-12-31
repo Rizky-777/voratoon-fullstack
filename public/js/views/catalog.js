@@ -70,8 +70,8 @@ async function renderHeroHTML(featured, state) {
     : `#/komik/${encodeURIComponent(featured.slug)}`;
 
   return `
-    <section class="hero" aria-label="Komik Populer Pilihan">
-      <div class="hero-bg" style="background-image:url('${esc(thumb)}')"></div>
+    <section class="hero hero-animate" aria-label="Komik Populer Pilihan">
+      <div class="hero-bg hero-kenburns" style="background-image:url('${esc(thumb)}')"></div>
       <div class="hero-scrim"></div>
       <div class="hero-content">
         <div class="hero-poster">
@@ -89,7 +89,7 @@ async function renderHeroHTML(featured, state) {
           <h1 class="hero-title">${esc(title)}</h1>
           <p class="hero-synopsis">${esc(synopsis)}</p>
           <div class="hero-actions">
-            <a href="${readHref}" class="btn-primary">Baca Sekarang</a>
+            <a href="${readHref}" class="btn-primary btn-shimmer">Baca Sekarang</a>
             <a href="#/komik/${encodeURIComponent(featured.slug)}" class="btn-secondary">Detail Komik</a>
           </div>
         </div>
@@ -195,7 +195,7 @@ export async function renderCatalog(appEl, footerEl, state, opts, syncBookmarkBa
           : "#/latest";
 
       catalogSlot.innerHTML = `
-        <div class="comic-grid">${filtered.map((item) => renderComicCard(item, state.bookmarkSet)).join("")}</div>
+        <div class="comic-grid">${filtered.map((item, idx) => renderComicCard(item, state.bookmarkSet, idx)).join("")}</div>
         ${
           showPagination
             ? `
