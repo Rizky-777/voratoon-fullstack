@@ -1,5 +1,5 @@
 import { api } from "../api.js";
-import { esc, bookmarkIconSVG, setActiveNav, showToast, timeAgo } from "../utils.js";
+import { esc, bookmarkIconSVG, cleanSynopsis, setActiveNav, showToast, timeAgo } from "../utils.js";
 import { openAuthModal } from "../components/authModal.js";
 
 function renderStars(score) {
@@ -38,7 +38,7 @@ export async function renderDetailView(appEl, footerEl, state, slug, syncBookmar
     const type = String(detail.type || "KOMIK").toUpperCase();
     const status = detail.status || "Unknown";
     const isOngoing = String(status).toLowerCase().includes("jalan") || String(status).toLowerCase().includes("ongoing");
-    const synopsis = detail.sinopsis || detail.synopsis || "Sinopsis belum tersedia.";
+    const synopsis = cleanSynopsis(detail.sinopsis || detail.synopsis) || "Sinopsis belum tersedia.";
     const genres = Array.isArray(detail.genres) ? detail.genres : [];
     const chapters = Array.isArray(detail.chapters) ? detail.chapters : [];
 
@@ -137,7 +137,7 @@ export async function renderDetailView(appEl, footerEl, state, slug, syncBookmar
           <textarea id="comment-input" class="comment-textarea" rows="3" maxlength="1000" placeholder="${
             state.user
               ? "Tulis komentarmu tentang komik ini..."
-              : "Masuk dulu untuk menulis komentar (tersimpan di database SQLite)..."
+              : "Masuk dulu untuk menulis komentar..."
           }"></textarea>
           <div style="display:flex;justify-content:flex-end;">
             <button type="submit" class="btn-primary" style="padding:9px 18px;font-size:0.86rem;">Kirim Komentar</button>
@@ -151,7 +151,7 @@ export async function renderDetailView(appEl, footerEl, state, slug, syncBookmar
     const bmBtn = document.getElementById("detail-bm-btn");
     bmBtn.addEventListener("click", async () => {
       if (!state.user) {
-        showToast("Masuk dulu untuk menyimpan bookmark ke database.");
+        showToast("Masuk dulu untuk menyimpan bookmark.");
         openAuthModal("login");
         return;
       }
@@ -168,7 +168,7 @@ export async function renderDetailView(appEl, footerEl, state, slug, syncBookmar
         bmBtn.classList.toggle("is-saved", res.saved);
         bmBtn.innerHTML = `${bookmarkIconSVG(res.saved)} <span>${res.saved ? "Tersimpan" : "Bookmark"}</span>`;
         syncBookmarkBadge();
-        showToast(res.saved ? "Bookmark tersimpan di database!" : "Bookmark dihapus.");
+        showToast(res.saved ? "Disimpan ke bookmark!" : "Dihapus dari bookmark.");
       } catch (err) {
         showToast(err.message, true);
       }

@@ -48,7 +48,7 @@ export function bindCardBookmarks(container, state, onChange) {
       e.preventDefault();
       e.stopPropagation();
       if (!state.user) {
-        showToast("Masuk dulu untuk menyimpan bookmark ke database.");
+        showToast("Masuk dulu untuk menyimpan bookmark.");
         openAuthModal("login");
         return;
       }

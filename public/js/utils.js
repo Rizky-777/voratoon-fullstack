@@ -20,6 +20,14 @@ export function typeClass(type) {
   return "type-other";
 }
 
+export function cleanSynopsis(text) {
+  if (!text) return "";
+  return String(text)
+    .replace(/^(Manhwa|Manga|Manhua|Komik)\s+.+?Bahasa Indonesia\s*/i, "")
+    .replace(/^(Manhwa|Manga|Manhua|Komik)\s+[\s\S]{0,140}?ini bercerita tentang\s*/i, "")
+    .trim();
+}
+
 export function normalizeList(items) {
   if (!Array.isArray(items)) return [];
   return items.filter((item) => item && item.slug);

@@ -32,14 +32,12 @@ html:has(dialog[open]) {
 
 body {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--bg);
+  background-color: #0b0806;
   background-image:
-    radial-gradient(ellipse 90% 420px at 50% 0, rgba(255, 127, 0, 0.24), transparent 70%),
-    radial-gradient(circle, rgba(255, 255, 255, 0.09) 1.4px, transparent 1.6px),
-    radial-gradient(circle, rgba(255, 127, 0, 0.11) 1.4px, transparent 1.6px);
-  background-size: 100% 100%, 18px 18px, 18px 18px;
-  background-position: 0 0, 0 0, 9px 9px;
-  background-repeat: no-repeat, repeat, repeat;
+    radial-gradient(ellipse 85% 380px at 50% -40px, rgba(255, 127, 0, 0.2), transparent 68%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1.2px);
+  background-size: 100% 100%, 22px 22px;
+  background-repeat: no-repeat, repeat;
   color: var(--text);
   min-height: 100dvh;
   display: flex;
@@ -308,46 +306,46 @@ button, input, select {
 /* ================= HERO SPOTLIGHT ================= */
 .hero {
   position: relative;
-  border-radius: 22px;
-  border: 1.5px solid rgba(255, 127, 0, 0.45);
-  background: var(--surface);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #140f0c;
   overflow: hidden;
-  margin-bottom: 26px;
-  box-shadow: 0 0 0 3px rgba(255, 127, 0, 0.08), 0 20px 48px rgba(0, 0, 0, 0.65);
+  margin-bottom: 24px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
 }
 
 .hero-bg {
   position: absolute;
   inset: 0;
   background-size: cover;
-  background-position: center 25%;
-  filter: blur(22px) brightness(0.32) saturate(1.2);
-  transform: scale(1.1);
+  background-position: center 22%;
+  filter: blur(28px) brightness(0.36) saturate(1.15);
+  transform: scale(1.12);
 }
 
 .hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(10, 7, 5, 0.95) 0%, rgba(16, 11, 8, 0.82) 55%, rgba(10, 7, 5, 0.68) 100%);
+  background: linear-gradient(100deg, rgba(11, 8, 6, 0.94) 0%, rgba(16, 11, 8, 0.78) 55%, rgba(11, 8, 6, 0.55) 100%);
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 28px;
-  padding: 28px;
+  grid-template-columns: 190px 1fr;
+  gap: 30px;
+  padding: 30px;
   align-items: center;
 }
 
 .hero-poster {
-  width: 180px;
+  width: 190px;
   aspect-ratio: 2 / 3;
   border-radius: 14px;
   overflow: hidden;
-  border: 2px solid rgba(255, 127, 0, 0.55);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
   background: #1b1410;
 }
 
@@ -492,30 +490,25 @@ button, input, select {
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  padding: 2px 2px 10px;
-  margin-bottom: 18px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 127, 0, 0.35) transparent;
+  padding: 2px 0 8px;
+  margin-bottom: 20px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .genre-strip::-webkit-scrollbar {
-  height: 5px;
-}
-
-.genre-strip::-webkit-scrollbar-thumb {
-  background: rgba(255, 127, 0, 0.35);
-  border-radius: 999px;
+  display: none;
 }
 
 .genre-chip {
   flex-shrink: 0;
   padding: 7px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
   background: rgba(255, 255, 255, 0.04);
-  color: #e2d9ce;
-  font-size: 0.8rem;
-  font-weight: 700;
+  color: #dcd2c7;
+  font-size: 0.78rem;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
@@ -604,39 +597,56 @@ button, input, select {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  overflow: visible;
+  transition: transform 0.18s ease;
 }
 
 .comic-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 127, 0, 0.65);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 127, 0, 0.12);
 }
 
 .card-thumb {
   position: relative;
   aspect-ratio: 2 / 3;
   background: #1a130e;
+  border-radius: 12px;
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.comic-card:hover .card-thumb {
+  border-color: rgba(255, 127, 0, 0.75);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255, 127, 0, 0.15);
+}
+
+.card-thumb::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 44%;
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 7, 5, 0.82) 100%);
+  pointer-events: none;
 }
 
 .card-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.25s ease;
+  transition: transform 0.28s ease;
 }
 
 .comic-card:hover .card-thumb img {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .card-type {
   position: absolute;
+  z-index: 2;
   top: 8px;
   left: 8px;
   padding: 3px 8px;
@@ -671,6 +681,7 @@ button, input, select {
 
 .card-bm-btn {
   position: absolute;
+  z-index: 2;
   top: 8px;
   right: 8px;
   width: 30px;
@@ -701,24 +712,25 @@ button, input, select {
 
 .card-ch-badge {
   position: absolute;
+  z-index: 2;
   left: 8px;
   bottom: 8px;
-  padding: 4px 8px;
+  padding: 3px 9px;
   border-radius: 7px;
-  background: rgba(10, 7, 5, 0.86);
-  border: 1px solid rgba(255, 127, 0, 0.45);
-  color: #ffb066;
-  font-size: 0.72rem;
+  background: rgba(10, 7, 5, 0.88);
+  border: 1px solid rgba(255, 127, 0, 0.5);
+  color: #ffb86c;
+  font-size: 0.7rem;
   font-weight: 700;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
 }
 
 .card-body {
-  padding: 10px 11px 12px;
+  padding: 9px 2px 4px;
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .card-title {

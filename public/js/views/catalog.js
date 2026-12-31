@@ -1,5 +1,5 @@
 import { api } from "../api.js";
-import { esc, normalizeList, renderSkeletonGrid, setActiveNav } from "../utils.js";
+import { esc, normalizeList, cleanSynopsis, renderSkeletonGrid, setActiveNav } from "../utils.js";
 import { renderComicCard, bindCardBookmarks } from "../components/card.js";
 
 async function ensureGenres(state) {
@@ -61,8 +61,7 @@ async function renderHeroHTML(featured, state) {
   const thumb = detail?.thumbnail || featured.thumbnail || featured.sampul || "";
   const type = String(detail?.type || featured.type || "MANHWA").toUpperCase();
   const synopsis =
-    detail?.sinopsis ||
-    detail?.synopsis ||
+    cleanSynopsis(detail?.sinopsis || detail?.synopsis) ||
     "Klik Baca Sekarang untuk langsung menikmati chapter terbaru dalam Bahasa Indonesia.";
   const chapters = detail?.chapters || [];
   const latestCh = chapters[0];

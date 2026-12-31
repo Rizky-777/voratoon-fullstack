@@ -12,7 +12,7 @@ export async function renderBookmarksView(appEl, footerEl, state, syncBookmarkBa
     appEl.innerHTML = `
       <div class="state-box" style="max-width:560px;margin:40px auto;">
         <h3>Login Diperlukan</h3>
-        <p>Bookmark dan riwayat baca sekarang disimpan langsung di database SQLite (<code>data/voratoon.db</code>). Silakan masuk atau daftar akun gratis untuk menyinkronkannya.</p>
+        <p>Masuk atau daftar akun gratis untuk menyimpan bookmark dan melanjutkan bacaan terakhir kapan saja.</p>
         <div style="display:flex;gap:10px;margin-top:8px;">
           <button type="button" class="btn-primary" id="bm-login-btn">Masuk</button>
           <button type="button" class="btn-secondary" id="bm-reg-btn">Daftar Akun</button>
@@ -58,7 +58,7 @@ export async function renderBookmarksView(appEl, footerEl, state, syncBookmarkBa
                 )
                 .join("")}
             </div>`
-          : `<div class="state-box" style="margin-bottom:28px;"><h3>Belum Ada Riwayat Baca</h3><p>Chapter yang kamu baca akan otomatis tersimpan ke database SQLite.</p></div>`
+          : `<div class="state-box" style="margin-bottom:28px;"><h3>Belum Ada Riwayat Baca</h3><p>Chapter yang kamu baca akan otomatis muncul di sini supaya mudah dilanjutkan.</p></div>`
       }
 
       <div class="section-head">
