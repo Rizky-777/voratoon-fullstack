@@ -68,9 +68,8 @@ function createSoundEngine() {
   };
 
   const playHover = () => {
-    if (muted) return;
-    const c = ensureCtx();
-    if (!c) return;
+    if (muted || !ctx || ctx.state !== "running") return;
+    const c = ctx;
     const now = c.currentTime;
     const osc = c.createOscillator();
     const g = c.createGain();
@@ -331,6 +330,18 @@ export async function renderLibrary3DView(appEl, footerEl) {
 
       <div class="lib3d-hud-bottom">
         <span><strong>WASD</strong> jalan &bull; <strong>Shift</strong> lari &bull; <strong>Space</strong> lompat &bull; <strong>Drag</strong> kamera &bull; <strong>V</strong> mode kamera &bull; <strong>E / Klik</strong> buka</span>
+      </div>
+
+      <!-- Mobile Touch Controls (auto-shown on mobile / narrow screens) -->
+      <div class="lib3d-touch-dpad" aria-label="Kontrol jalan layar sentuh">
+        <button type="button" class="touch-btn touch-up" data-key="w" aria-label="Maju">&#9650;</button>
+        <button type="button" class="touch-btn touch-left" data-key="a" aria-label="Kiri">&#9664;</button>
+        <button type="button" class="touch-btn touch-down" data-key="s" aria-label="Mundur">&#9660;</button>
+        <button type="button" class="touch-btn touch-right" data-key="d" aria-label="Kanan">&#9654;</button>
+      </div>
+      <div class="lib3d-touch-actions" aria-label="Tombol aksi layar sentuh">
+        <button type="button" class="touch-btn touch-action" id="touch-jump-btn">Lompat</button>
+        <button type="button" class="touch-btn touch-action touch-action--primary" id="touch-open-btn">Buka</button>
       </div>
 
       <div class="lib3d-preview" id="lib3d-preview" hidden>
@@ -869,6 +880,42 @@ export async function renderLibrary3DView(appEl, footerEl) {
         const j = JUMPS[btn.dataset.jump];
         if (j) targetMove = { pos: new THREE.Vector3(j.x, 0, j.z), yaw: j.yaw };
       });
+    });
+
+    // Mobile Touch D-Pad bindings
+    document.querySelectorAll("[data-key]").forEach((btn) => {
+      const k = btn.dataset.key;
+      const press = (e) => {
+        e.preventDefault();
+        sfx.startAmbient();
+        targetMove = null;
+        keys.add(k);
+        btn.classList.add("is-pressed");
+      };
+      const release = () => {
+        keys.delete(k);
+        btn.classList.remove("is-pressed");
+      };
+      btn.addEventListener("pointerdown", press);
+      btn.addEventListener("pointerup", release);
+      btn.addEventListener("pointercancel", release);
+      btn.addEventListener("pointerleave", release);
+    });
+
+    document.getElementById("touch-jump-btn")?.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      sfx.startAmbient();
+      if (grounded) {
+        velY = 5.4;
+        grounded = false;
+        sfx.playWhoosh();
+      }
+    });
+
+    document.getElementById("touch-open-btn")?.addEventListener("click", () => {
+      sfx.startAmbient();
+      const target = hoveredMesh || nearestMesh;
+      if (target?.userData?.item) openPreview(target.userData.item);
     });
 
     const onResize = () => {
