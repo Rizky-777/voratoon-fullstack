@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoraToon - Pelahap Komik</title>
+  <meta name="description" content="Platform baca komik Bahasa Indonesia full-stack dengan database SQLite, akun pengguna, bookmark, riwayat baca, rating, dan komentar.">
+  <meta name="theme-color" content="#0a0705">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='4' y='4' width='112' height='112' rx='30' fill='%23FF7F00'/%3E%3Cpath d='M60 99L23 35c13 2 25 9 35 21l2 3 2-3c10-12 22-19 35-21L60 99Z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#/" class="nav-brand" aria-label="VoraToon Beranda">
+        <span class="nav-logo" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="navIconGrad" x1="12" y1="6" x2="108" y2="114" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff9933"/>
+                <stop offset="52%" stop-color="#FF7F00"/>
+                <stop offset="100%" stop-color="#e05a00"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="112" height="112" rx="30" fill="url(#navIconGrad)"/>
+            <g transform="translate(60, 62)">
+              <path d="M0 37 L-37 -27 C-24 -25 -12 -18 -2 -6 L0 -3 L2 -6 C12 -18 24 -25 37 -27 L0 37 Z" fill="#ffffff"/>
+              <path d="M-31 -19 C-21 -16 -12 -11 -4 -1" stroke="#FF7F00" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+              <path d="M31 -19 C21 -16 12 -11 4 -1" stroke="#FF7F00" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+              <path d="M0 -3 L0 33" stroke="#FF7F00" stroke-width="2.2" stroke-linecap="round" opacity="0.35"/>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-wm">
+          <span class="wm-vora">Vora</span><span class="wm-toon">T<span class="bubble-o" aria-hidden="true">o</span><span class="bubble-o bubble-o--right" aria-hidden="true">o</span>n</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#/" class="nav-link" data-nav="latest">Terbaru</a>
+        <a href="#/popular" class="nav-link" data-nav="popular">Populer</a>
+        <a href="#/colored" class="nav-link" data-nav="colored">Berwarna</a>
+        <a href="#/bookmarks" class="nav-link" data-nav="bookmarks">
+          Bookmark <span class="nav-badge" id="bookmark-count" hidden>0</span>
+        </a>
+      </nav>
+
+      <form class="nav-search" id="search-form" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Cari manhwa, manga, manhua..."
+          autocomplete="off"
+          aria-label="Cari komik"
+        >
+      </form>
+
+      <div id="nav-auth-slot" class="nav-auth"></div>
+
+      <button class="nav-menu-btn" id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#/" class="mobile-link" data-nav="latest">Terbaru</a>
+      <a href="#/popular" class="mobile-link" data-nav="popular">Populer</a>
+      <a href="#/colored" class="mobile-link" data-nav="colored">Berwarna</a>
+      <a href="#/bookmarks" class="mobile-link" data-nav="bookmarks">Bookmark &amp; Riwayat</a>
+      <div id="mobile-auth-slot" style="padding-top:6px;border-top:1px solid var(--line);margin-top:4px;"></div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic View -->
+  <main id="app" class="app-main" role="main"></main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-wm brand-wm--sm">
+          <span class="wm-vora">Vora</span><span class="wm-toon">T<span class="bubble-o" aria-hidden="true">o</span><span class="bubble-o bubble-o--right" aria-hidden="true">o</span>n</span>
+        </span>
+        <span class="badge-pill">
+          <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22c4.4 0 7-3.1 7-7.2 0-3.5-2.1-6.2-4.6-8.4-.4-.4-1.1 0-.9.6.4 1.3.2 2.5-.5 3.3-.2-2.6-1.4-5.4-3.6-7.3-.4-.4-1.1-.1-1.1.5 0 2.7-1.1 4.6-2.4 6.5C5.2 11.4 5 13 5 14.8 5 18.9 7.6 22 12 22Z"/>
+          </svg>
+          PELAHAP KOMIK
+        </span>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="footer-btn" data-open-dialog="dlg-vpn">Rekomendasi VPN</button>
+        <button type="button" class="footer-btn" data-open-dialog="dlg-dns">Panduan DNS</button>
+        <a href="https://discord.gg/xa6K6txywZ" target="_blank" rel="noopener noreferrer" class="footer-btn">Discord</a>
+        <a href="https://facebook.com/voratoon" target="_blank" rel="noopener noreferrer" class="footer-btn">Facebook</a>
+      </div>
+      <p class="footer-copy">
+        &copy; 2026 <strong>VoraToon</strong> &mdash; Full-Stack Express + SQLite Database (<code>data/voratoon.db</code>) + Live BacaKomik API Cache.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Auth Dialog (Login / Register) -->
+  <dialog id="dlg-auth" class="dlg" aria-labelledby="dlg-auth-title">
+    <div class="dlg-head">
+      <div>
+        <h2 id="dlg-auth-title">Masuk ke VoraToon</h2>
+        <p class="dlg-sub" id="dlg-auth-sub">Simpan bookmark, riwayat baca, rating &amp; komentar di database SQLite.</p>
+      </div>
+      <button class="dlg-close" type="button" data-close-dialog aria-label="Tutup">&times;</button>
+    </div>
+    <div class="dlg-body">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab is-active" data-auth-tab="login">Masuk</button>
+        <button type="button" class="auth-tab" data-auth-tab="register">Daftar Akun</button>
+      </div>
+
+      <form id="auth-form" class="auth-form">
+        <div class="auth-field" id="auth-username-wrap" hidden>
+          <label for="auth-username">Username</label>
+          <input id="auth-username" type="text" placeholder="contoh: rizky_komik" autocomplete="username">
+        </div>
+        <div class="auth-field">
+          <label for="auth-identifier" id="auth-identifier-label">Username atau Email</label>
+          <input id="auth-identifier" type="text" placeholder="nama@email.com" autocomplete="email" required>
+        </div>
+        <div class="auth-field">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" placeholder="Minimal 6 karakter" autocomplete="current-password" required>
+        </div>
+        <p class="auth-error" id="auth-error" hidden></p>
+        <button type="submit" class="btn-primary" id="auth-submit-btn" style="width:100%;">Masuk</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Native Dialog: Rekomendasi VPN -->
+  <dialog id="dlg-vpn" class="dlg" aria-labelledby="dlg-vpn-title">
+    <div class="dlg-head">
+      <div>
+        <h2 id="dlg-vpn-title">Rekomendasi VPN</h2>
+        <p class="dlg-sub">Gratis &amp; cepat untuk PC / Laptop</p>
+      </div>
+      <button class="dlg-close" type="button" data-close-dialog aria-label="Tutup dialog">&times;</button>
+    </div>
+    <div class="dlg-body">
+      <div class="dlg-item">
+        <h3>1. Cloudflare WARP (1.1.1.1)</h3>
+        <p>Ringan, tanpa batas kuota, dan sangat cepat untuk membuka domain permanen tanpa memperlambat koneksi.</p>
+        <a class="dlg-link" href="https://one.one.one.one/" target="_blank" rel="noopener noreferrer">Download di one.one.one.one &rarr;</a>
+      </div>
+      <div class="dlg-item">
+        <h3>2. Proton VPN</h3>
+        <p>Tersedia paket gratis tanpa batasan data dengan fokus privasi tinggi untuk Windows, macOS, Android, dan iOS.</p>
+        <a class="dlg-link" href="https://protonvpn.com/" target="_blank" rel="noopener noreferrer">Kunjungi protonvpn.com &rarr;</a>
+      </div>
+      <div class="dlg-item">
+        <h3>3. Windscribe</h3>
+        <p>Pilihan praktis dengan ekstensi browser gratis dan server di berbagai negara.</p>
+        <a class="dlg-link" href="https://windscribe.com/" target="_blank" rel="noopener noreferrer">Kunjungi windscribe.com &rarr;</a>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button class="dlg-ok" type="button" data-close-dialog>Tutup</button>
+    </div>
+  </dialog>
+
+  <!-- Native Dialog: Cara Pasang DNS di Browser -->
+  <dialog id="dlg-dns" class="dlg" aria-labelledby="dlg-dns-title">
+    <div class="dlg-head">
+      <div>
+        <h2 id="dlg-dns-title">Cara Pasang DNS di Browser</h2>
+        <p class="dlg-sub">Panduan untuk Google Chrome (PC)</p>
+      </div>
+      <button class="dlg-close" type="button" data-close-dialog aria-label="Tutup dialog">&times;</button>
+    </div>
+    <div class="dlg-body">
+      <ol class="dlg-steps">
+        <li>Buka <strong>Google Chrome</strong>, klik ikon titik tiga &rarr; <strong>Settings</strong>.</li>
+        <li>Masuk ke <strong>Privacy and security</strong> &rarr; <strong>Security</strong>.</li>
+        <li>Aktifkan <strong>Use secure DNS</strong>.</li>
+        <li>Pilih <strong>Cloudflare (1.1.1.1)</strong> atau <strong>Google (Public DNS)</strong>.</li>
+        <li>Muat ulang tab browser kamu.</li>
+      </ol>
+    </div>
+    <div class="dlg-foot">
+      <button class="dlg-ok" type="button" data-close-dialog>Mengerti</button>
+    </div>
+  </dialog>
+
+  <!-- Scroll to Top FAB -->
+  <button id="scroll-top-btn" class="scroll-top-btn" type="button" aria-label="Kembali ke atas" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

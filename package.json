@@ -1,0 +1,13 @@
+{
+  "name": "voratoon-fullstack",
+  "version": "1.0.0",
+  "description": "VoraToon full-stack comic reader with Express, built-in Node SQLite database, auth, bookmarks, history, comments, ratings, and live BacaKomik API cache.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
