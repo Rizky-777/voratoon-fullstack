@@ -3,7 +3,7 @@ import { esc, normalizeList, proxyImg, setActiveNav } from "../utils.js";
 
 const THREE_CDN = "three";
 const GLTF_LOADER_CDN = "three/addons/loaders/GLTFLoader.js";
-const XBOT_GLB_URL = "https://threejs.org/examples/models/gltf/Xbot.glb";
+const XBOT_GLB_URL = "https://threejs.org/examples/models/gltf/Soldier.glb";
 
 /* ================= PROCEDURAL WEB AUDIO ENGINE ================= */
 function createSoundEngine() {
@@ -697,7 +697,7 @@ export async function renderLibrary3DView(appEl, footerEl) {
       XBOT_GLB_URL,
       (gltf) => {
         const model = gltf.scene;
-        model.rotation.y = Math.PI;
+        model.rotation.y = 0; // Soldier.glb faces -Z natively
         model.traverse((n) => {
           if (n.isMesh) {
             n.castShadow = true;
