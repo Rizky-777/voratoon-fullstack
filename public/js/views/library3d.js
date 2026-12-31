@@ -1,8 +1,8 @@
 import { api } from "../api.js";
 import { esc, normalizeList, proxyImg, setActiveNav } from "../utils.js";
 
-const THREE_CDN = "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
-const GLTF_LOADER_CDN = "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js";
+const THREE_CDN = "three";
+const GLTF_LOADER_CDN = "three/addons/loaders/GLTFLoader.js";
 const XBOT_GLB_URL = "https://threejs.org/examples/models/gltf/Xbot.glb";
 
 function makeWoodFloorTexture(THREE) {
