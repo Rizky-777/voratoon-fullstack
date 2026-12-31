@@ -85,8 +85,8 @@ export async function renderLibrary3DView(appEl, footerEl) {
 
     // Scene setup
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b0806);
-    scene.fog = new THREE.FogExp2(0x0b0806, 0.045);
+    scene.background = new THREE.Color(0x070b14);
+    scene.fog = new THREE.FogExp2(0x070b14, 0.042);
 
     const camera = new THREE.PerspectiveCamera(62, host.clientWidth / Math.max(1, host.clientHeight), 0.1, 80);
     camera.position.set(0, 2.2, 10.5);
@@ -97,8 +97,8 @@ export async function renderLibrary3DView(appEl, footerEl) {
     host.appendChild(renderer.domElement);
 
     // Lighting
-    scene.add(new THREE.AmbientLight(0xffe7cc, 0.72));
-    const dirLight = new THREE.DirectionalLight(0xffb56b, 0.9);
+    scene.add(new THREE.AmbientLight(0xdbeafe, 0.78));
+    const dirLight = new THREE.DirectionalLight(0x93c5fd, 0.9);
     dirLight.position.set(5, 10, 7);
     scene.add(dirLight);
 
@@ -107,22 +107,22 @@ export async function renderLibrary3DView(appEl, footerEl) {
       l.position.set(x, y, z);
       scene.add(l);
     };
-    addPoint(0xff7f00, 0, 5.2, -5.5, 16);
-    addPoint(0x3b82f6, -7.2, 4.8, 0, 14);
-    addPoint(0xffaa33, 7.2, 4.8, 0, 14);
+    addPoint(0x06b6d4, 0, 5.2, -5.5, 16);
+    addPoint(0x6366f1, -7.2, 4.8, 0, 14);
+    addPoint(0x34d399, 7.2, 4.8, 0, 14);
 
     // Floor with subtle reflective sheen
     const floorGeo = new THREE.PlaneGeometry(46, 46);
     const floorMat = new THREE.MeshStandardMaterial({
-      color: 0x16100c,
-      roughness: 0.48,
-      metalness: 0.2,
+      color: 0x0f172a,
+      roughness: 0.45,
+      metalness: 0.25,
     });
     const floor = new THREE.Mesh(floorGeo, floorMat);
     floor.rotation.x = -Math.PI / 2;
     scene.add(floor);
 
-    const grid = new THREE.GridHelper(36, 36, 0x4d2a0d, 0x24170f);
+    const grid = new THREE.GridHelper(36, 36, 0x155e75, 0x172554);
     grid.position.y = 0.01;
     scene.add(grid);
 
@@ -219,9 +219,9 @@ export async function renderLibrary3DView(appEl, footerEl) {
       scene.add(group);
     }
 
-    buildShelf(komikItems, "RAK KOMIK", 0xff7f00, 0, -6.2, 0);
-    buildShelf(animeItems, "RAK ANIME", 0x38bdf8, -7.8, 0.2, Math.PI / 2.6);
-    buildShelf(novelItems, "RAK NOVEL", 0xffbb33, 7.8, 0.2, -Math.PI / 2.6);
+    buildShelf(komikItems, "RAK KOMIK", 0x06b6d4, 0, -6.2, 0);
+    buildShelf(animeItems, "RAK ANIME", 0x6366f1, -7.8, 0.2, Math.PI / 2.6);
+    buildShelf(novelItems, "RAK NOVEL", 0x34d399, 7.8, 0.2, -Math.PI / 2.6);
 
     // Ambient floating dust particles
     const pCount = 260;
@@ -235,7 +235,7 @@ export async function renderLibrary3DView(appEl, footerEl) {
     pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
     const particles = new THREE.Points(
       pGeo,
-      new THREE.PointsMaterial({ color: 0xffaa44, size: 0.075, transparent: true, opacity: 0.55 })
+      new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.075, transparent: true, opacity: 0.55 })
     );
     scene.add(particles);
 

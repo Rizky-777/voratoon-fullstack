@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VoraToon - Pelahap Komik</title>
-  <meta name="description" content="Pusat baca komik gratis bahasa Indonesia: Manhwa, Manga, dan Manhua terbaru, populer, dan berwarna.">
-  <meta name="theme-color" content="#0a0705">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='4' y='4' width='112' height='112' rx='30' fill='%23FF7F00'/%3E%3Cpath d='M60 99L23 35c13 2 25 9 35 21l2 3 2-3c10-12 22-19 35-21L60 99Z' fill='%23fff'/%3E%3C/svg%3E">
+  <title>SoraShelf - Komik, Anime &amp; Novel</title>
+  <meta name="description" content="Jelajahi komik, anime, dan light novel favoritmu lengkap dengan rekomendasi cerdas dan rak perpustakaan 3D interaktif.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='6' y='6' width='108' height='108' rx='28' fill='url(%23g)'/%3E%3Crect x='28' y='28' width='18' height='64' rx='5' fill='%23fff'/%3E%3Crect x='51' y='38' width='18' height='54' rx='5' fill='%23e0f2fe'/%3E%3Crect x='74' y='24' width='18' height='68' rx='5' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,27 +16,23 @@
   <!-- Sticky Navbar -->
   <header class="navbar" id="navbar">
     <div class="nav-inner">
-      <a href="#/" class="nav-brand" aria-label="VoraToon Beranda">
+      <a href="#/" class="nav-brand" aria-label="SoraShelf Beranda">
         <span class="nav-logo" aria-hidden="true">
           <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="navIconGrad" x1="12" y1="6" x2="108" y2="114" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ff9933"/>
-                <stop offset="52%" stop-color="#FF7F00"/>
-                <stop offset="100%" stop-color="#e05a00"/>
+              <linearGradient id="navIconGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#06b6d4"/>
+                <stop offset="100%" stop-color="#6366f1"/>
               </linearGradient>
             </defs>
-            <rect x="4" y="4" width="112" height="112" rx="30" fill="url(#navIconGrad)"/>
-            <g transform="translate(60, 62)">
-              <path d="M0 37 L-37 -27 C-24 -25 -12 -18 -2 -6 L0 -3 L2 -6 C12 -18 24 -25 37 -27 L0 37 Z" fill="#ffffff"/>
-              <path d="M-31 -19 C-21 -16 -12 -11 -4 -1" stroke="#FF7F00" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-              <path d="M31 -19 C21 -16 12 -11 4 -1" stroke="#FF7F00" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-              <path d="M0 -3 L0 33" stroke="#FF7F00" stroke-width="2.2" stroke-linecap="round" opacity="0.35"/>
-            </g>
+            <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#navIconGrad)"/>
+            <rect x="28" y="28" width="18" height="64" rx="5" fill="#ffffff"/>
+            <rect x="51" y="38" width="18" height="54" rx="5" fill="#cffafe"/>
+            <rect x="74" y="24" width="18" height="68" rx="5" fill="#ffffff"/>
           </svg>
         </span>
         <span class="brand-wm">
-          <span class="wm-vora">Vora</span><span class="wm-toon">T<span class="bubble-o" aria-hidden="true">o</span><span class="bubble-o bubble-o--right" aria-hidden="true">o</span>n</span>
+          <span class="wm-sora">Sora</span><span class="wm-shelf">Shelf</span>
         </span>
       </a>
 
@@ -98,23 +94,18 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <span class="brand-wm brand-wm--sm">
-          <span class="wm-vora">Vora</span><span class="wm-toon">T<span class="bubble-o" aria-hidden="true">o</span><span class="bubble-o bubble-o--right" aria-hidden="true">o</span>n</span>
+          <span class="wm-sora">Sora</span><span class="wm-shelf">Shelf</span>
         </span>
-        <span class="badge-pill">
-          <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 22c4.4 0 7-3.1 7-7.2 0-3.5-2.1-6.2-4.6-8.4-.4-.4-1.1 0-.9.6.4 1.3.2 2.5-.5 3.3-.2-2.6-1.4-5.4-3.6-7.3-.4-.4-1.1-.1-1.1.5 0 2.7-1.1 4.6-2.4 6.5C5.2 11.4 5 13 5 14.8 5 18.9 7.6 22 12 22Z"/>
-          </svg>
-          PELAHAP KOMIK
-        </span>
+        <span class="badge-pill">KOMIK &bull; ANIME &bull; NOVEL</span>
       </div>
       <div class="footer-actions">
-        <button type="button" class="footer-btn" data-open-dialog="dlg-vpn">Rekomendasi VPN</button>
-        <button type="button" class="footer-btn" data-open-dialog="dlg-dns">Panduan DNS</button>
-        <a href="https://discord.gg/xa6K6txywZ" target="_blank" rel="noopener noreferrer" class="footer-btn">Discord</a>
-        <a href="https://facebook.com/voratoon" target="_blank" rel="noopener noreferrer" class="footer-btn">Facebook</a>
+        <a href="#/rekomendasi" class="footer-btn">Rekomendasi</a>
+        <a href="#/rak-3d" class="footer-btn">Rak 3D</a>
+        <a href="#/anime" class="footer-btn">Anime</a>
+        <a href="#/novel" class="footer-btn">Light Novel</a>
       </div>
       <p class="footer-copy">
-        &copy; 2026 <strong>VoraToon</strong>. Dibuat untuk pecinta komik di Indonesia.
+        &copy; 2026 <strong>SoraShelf</strong>. Ruang baca &amp; eksplorasi komik, anime, dan light novel.
       </p>
     </div>
   </footer>
@@ -123,7 +114,7 @@
   <dialog id="dlg-auth" class="dlg" aria-labelledby="dlg-auth-title">
     <div class="dlg-head">
       <div>
-        <h2 id="dlg-auth-title">Masuk ke VoraToon</h2>
+        <h2 id="dlg-auth-title">Masuk ke SoraShelf</h2>
         <p class="dlg-sub" id="dlg-auth-sub">Simpan bookmark, lanjut baca otomatis, rating &amp; komentar favoritmu.</p>
       </div>
       <button class="dlg-close" type="button" data-close-dialog aria-label="Tutup">&times;</button>

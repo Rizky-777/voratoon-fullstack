@@ -69,7 +69,7 @@ export function handleImgFallback(imgEl) {
     imgEl.src =
       "data:image/svg+xml," +
       encodeURIComponent(
-        `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300'><rect width='200' height='300' fill='#1a130e'/><text x='100' y='150' text-anchor='middle' fill='#ff9933' font-family='sans-serif' font-size='14' font-weight='700'>VoraToon</text></svg>`
+        `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300'><rect width='200' height='300' fill='#111827'/><text x='100' y='150' text-anchor='middle' fill='#38bdf8' font-family='sans-serif' font-size='14' font-weight='700'>SoraShelf</text></svg>`
       );
   }
 }

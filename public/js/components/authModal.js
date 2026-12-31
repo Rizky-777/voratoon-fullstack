@@ -17,7 +17,7 @@ export function openAuthModal(initialMode = "login") {
 function setMode(nextMode) {
   mode = nextMode;
   const isReg = mode === "register";
-  document.getElementById("dlg-auth-title").textContent = isReg ? "Daftar Akun VoraToon" : "Masuk ke VoraToon";
+  document.getElementById("dlg-auth-title").textContent = isReg ? "Daftar Akun SoraShelf" : "Masuk ke SoraShelf";
   document.getElementById("auth-username-wrap").hidden = !isReg;
   document.getElementById("auth-identifier-label").textContent = isReg ? "Email" : "Username atau Email";
   document.getElementById("auth-identifier").type = isReg ? "email" : "text";
