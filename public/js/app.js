@@ -6,6 +6,8 @@ import { renderDetailView } from "./views/detail.js";
 import { renderReaderView } from "./views/reader.js";
 import { renderBookmarksView } from "./views/bookmarks.js";
 import { renderMediaList, renderMediaDetail } from "./views/media.js";
+import { renderRecommendationsView } from "./views/recommendations.js";
+import { renderLibrary3DView } from "./views/library3d.js";
 
 const appEl = document.getElementById("app");
 const footerEl = document.getElementById("site-footer");
@@ -158,6 +160,12 @@ function parseRoute() {
       page: Math.max(1, parseInt(parts[2] || "1", 10) || 1),
     };
   }
+  if (parts[0] === "rekomendasi") {
+    return { view: "rekomendasi" };
+  }
+  if (parts[0] === "rak-3d") {
+    return { view: "rak-3d" };
+  }
   return { view: "catalog", mode: "latest", page: 1 };
 }
 
@@ -171,6 +179,10 @@ function pulseProgressBar() {
 
 function handleRoute() {
   window.__readerNav = null;
+  if (typeof window.__cleanup3D === "function") {
+    window.__cleanup3D();
+    window.__cleanup3D = null;
+  }
   mobileDrawer.hidden = true;
   mobileMenuBtn.setAttribute("aria-expanded", "false");
   window.scrollTo({ top: 0, behavior: "instant" });
@@ -190,6 +202,10 @@ function handleRoute() {
     renderMediaList(appEl, footerEl, state, route);
   } else if (route.view === "media-detail") {
     renderMediaDetail(appEl, footerEl, state, route, syncBookmarkBadge);
+  } else if (route.view === "rekomendasi") {
+    renderRecommendationsView(appEl, footerEl, state, syncBookmarkBadge);
+  } else if (route.view === "rak-3d") {
+    renderLibrary3DView(appEl, footerEl);
   }
 }
 
