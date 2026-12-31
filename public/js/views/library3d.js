@@ -2,6 +2,8 @@ import { api } from "../api.js";
 import { esc, normalizeList, proxyImg, setActiveNav } from "../utils.js";
 
 const THREE_CDN = "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+const GLTF_LOADER_CDN = "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js";
+const XBOT_GLB_URL = "https://threejs.org/examples/models/gltf/Xbot.glb";
 
 function makeWoodFloorTexture(THREE) {
   const c = document.createElement("canvas");
@@ -225,8 +227,9 @@ export async function renderLibrary3DView(appEl, footerEl) {
   const promptEl = document.getElementById("lib3d-prompt");
 
   try {
-    const [THREE, komikRes, animeRes, novelRes] = await Promise.all([
+    const [THREE, { GLTFLoader }, komikRes, animeRes, novelRes] = await Promise.all([
       import(THREE_CDN),
+      import(GLTF_LOADER_CDN),
       api.popular(1).catch(() => ({ data: [] })),
       api.anime({ sort: "trending", page: 1 }).catch(() => ({ data: [] })),
       api.novels({ sort: "popular", page: 1 }).catch(() => ({ data: [] })),
@@ -542,10 +545,60 @@ export async function renderLibrary3DView(appEl, footerEl) {
     );
     scene.add(particles);
 
-    // Playable Character
+    // Playable Character: try official rigged Xbot.glb with AnimationMixer (idle / walk / run)
     const char = buildCharacter(THREE);
     char.root.position.set(0, 0, 4.6);
     scene.add(char.root);
+
+    let mixer = null;
+    let glbActions = {};
+    let activeAction = null;
+    let usingGLB = false;
+
+    const fadeToAction = (name) => {
+      const next = glbActions[name];
+      if (!next || next === activeAction) return;
+      if (activeAction) activeAction.fadeOut(0.22);
+      next.reset().fadeIn(0.22).play();
+      activeAction = next;
+    };
+
+    const gltfLoader = new GLTFLoader();
+    gltfLoader.setCrossOrigin("anonymous");
+    gltfLoader.load(
+      XBOT_GLB_URL,
+      (gltf) => {
+        const model = gltf.scene;
+        model.scale.setScalar(1.0);
+        model.rotation.y = Math.PI; // face -Z matching movement vector
+        model.traverse((node) => {
+          if (node.isMesh) {
+            node.castShadow = true;
+            node.receiveShadow = true;
+          }
+        });
+        // Replace procedural placeholder meshes cleanly
+        while (char.root.children.length > 0) char.root.remove(char.root.children[0]);
+        char.root.add(model);
+
+        mixer = new THREE.AnimationMixer(model);
+        gltf.animations.forEach((clip) => {
+          const k = clip.name.toLowerCase();
+          if (k === "idle") glbActions.idle = mixer.clipAction(clip);
+          if (k === "walk") glbActions.walk = mixer.clipAction(clip);
+          if (k === "run") glbActions.run = mixer.clipAction(clip);
+        });
+        if (glbActions.idle) {
+          activeAction = glbActions.idle;
+          activeAction.play();
+        }
+        usingGLB = true;
+      },
+      undefined,
+      () => {
+        // Keep procedural character silently if CDN blocked
+      }
+    );
 
     if (loading) loading.remove();
 
@@ -715,10 +768,12 @@ export async function renderLibrary3DView(appEl, footerEl) {
       if (keys.has("d") || keys.has("arrowright")) moveDir.add(right);
       if (keys.has("a") || keys.has("arrowleft")) moveDir.sub(right);
 
+      const isRunning = moving && keys.has("shift");
+
       if (moveDir.lengthSq() > 0) {
         moving = true;
         moveDir.normalize();
-        const speed = 5.6 * dt;
+        const speed = (keys.has("shift") ? 8.8 : 5.4) * dt;
         char.root.position.addScaledVector(moveDir, speed);
         const faceYaw = Math.atan2(-moveDir.x, -moveDir.z);
         char.root.rotation.y += Math.atan2(Math.sin(faceYaw - char.root.rotation.y), Math.cos(faceYaw - char.root.rotation.y)) * 0.18;
@@ -728,8 +783,12 @@ export async function renderLibrary3DView(appEl, footerEl) {
       char.root.position.x = Math.max(-10.2, Math.min(10.2, char.root.position.x));
       char.root.position.z = Math.max(-8.2, Math.min(9.2, char.root.position.z));
 
-      // Character walk / idle animation
-      if (moving) {
+      // Character animation (real skeletal GLB mixer or fallback)
+      if (usingGLB && mixer) {
+        mixer.update(dt);
+        fadeToAction(moving ? (isRunning ? "run" : "walk") : "idle");
+        char.root.position.y = 0;
+      } else if (moving) {
         walkPhase += dt * 11;
         const swing = Math.sin(walkPhase) * 0.62;
         char.legL.rotation.x = swing;
