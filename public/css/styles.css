@@ -2200,3 +2200,32 @@ button, input, select {
   background-clip: text;
   color: transparent;
 }
+
+.lib3d-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 62px;
+  transform: translateX(-50%);
+  z-index: 11;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(7, 11, 20, 0.9);
+  border: 1px solid rgba(6, 182, 212, 0.65);
+  color: #f8fafc;
+  font-size: 0.82rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  max-width: 90vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lib3d-prompt strong {
+  color: #67e8f9;
+}
+
+.lib3d-prompt[hidden] {
+  display: none;
+}
